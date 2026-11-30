@@ -1,0 +1,13 @@
+export type Unit = 'kg' | 'db';
+
+export type Category = 'alapanyag' | 'keszetel';
+
+export interface Item {
+  id: string;
+  name: string;
+  category: Category;
+  quantity: number;
+  unit: Unit;
+  added: string; // ISO yyyy-MM-dd — when it went into the freezer
+  expires: string; // ISO yyyy-MM-dd — best-before / expiration date
+}
