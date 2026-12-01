@@ -22,7 +22,7 @@ export const remoteStore: Store = {
     const snapshot = await getDocs(query(collection(db, COLLECTION), orderBy('expires')));
     const items = snapshot.docs.map((d) => {
       const data = d.data() as Omit<Item, 'id'>;
-      return { ...data, id: d.id, freezer: data.freezer ?? '1' } satisfies Item;
+      return { ...data, id: d.id, freezer: data.freezer ?? '1', opened: data.opened ?? false } satisfies Item;
     });
     cacheWrite(items);
     return items;

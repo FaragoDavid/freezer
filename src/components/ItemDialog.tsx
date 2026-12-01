@@ -15,6 +15,7 @@ function emptyForm() {
     name: '',
     category: '' as Category | '',
     freezer: '1' as Freezer,
+    opened: false,
     quantity: '1',
     unit: 'adag' as Unit,
     added: format(new Date(), 'yyyy-MM-dd'),
@@ -27,6 +28,7 @@ function itemToForm(item: Item) {
     name: item.name,
     category: item.category as Category | '',
     freezer: item.freezer,
+    opened: item.opened,
     quantity: String(item.quantity),
     unit: item.unit,
     added: item.added,
@@ -55,6 +57,7 @@ export default function ItemDialog({ initial, onSave, onCancel }: ItemDialogProp
       name,
       category: form.category,
       freezer: form.freezer,
+      opened: form.opened,
       quantity,
       unit: form.unit,
       added: form.added,
@@ -89,6 +92,18 @@ export default function ItemDialog({ initial, onSave, onCancel }: ItemDialogProp
               <option value="1">1. fagyasztó</option>
               <option value="2">2. fagyasztó</option>
             </select>
+          </div>
+          <div className="form-field">
+            <label className="form-label form-label-checkbox" htmlFor="field-opened">
+              Megnyitva
+            </label>
+            <input
+              id="field-opened"
+              type="checkbox"
+              checked={form.opened}
+              onChange={(e) => set('opened', e.target.checked)}
+              className="form-checkbox"
+            />
           </div>
           <div className="form-field">
             <label className="form-label">Mennyiség</label>

@@ -42,6 +42,9 @@
     --color-expired: var(--color-red-400);
     --color-soon: var(--color-amber-300);
 
+    /* Opened item */
+    --color-opened: var(--blue-300);
+
     /* Layout */
     --filter-bar-h: 3.5rem;
   }
@@ -225,6 +228,11 @@
     gap: calc(var(--spacing) * 1.5);
     overflow-wrap: anywhere;
     min-width: 0;
+  }
+
+  .item-name-opened {
+    font-style: italic;
+    color: var(--color-opened);
   }
 
   .category-icon {
@@ -476,6 +484,17 @@
   .form-input::-webkit-calendar-picker-indicator {
     filter: invert(1) opacity(0.7);
     cursor: pointer;
+  }
+
+  .form-label-checkbox {
+    cursor: pointer;
+  }
+
+  .form-checkbox {
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+    accent-color: var(--color-primary);
   }
 
   /* Banners */

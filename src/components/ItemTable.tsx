@@ -103,7 +103,7 @@ export default function ItemTable({ sortedItems, onEdit, onDelete }: ItemTablePr
                     {!isNarrow && <td className="table-cell-date">{formatItemDate(item.added)}</td>}
                     <td className="table-cell">
                       <div className="table-cell-name-inner">
-                        <span className="item-name">
+                        <span className={item.opened ? 'item-name item-name-opened' : 'item-name'}>
                           {item.category === 'keszetel' && <CookingPot size={14} className="category-icon" aria-label="Készétel" />}
                           {item.name}
                         </span>

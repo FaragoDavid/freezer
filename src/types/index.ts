@@ -9,6 +9,7 @@ export interface Item {
   name: string;
   category: Category;
   freezer: Freezer;
+  opened: boolean;
   quantity: number;
   unit: Unit;
   added: string; // ISO yyyy-MM-dd — when it went into the freezer
