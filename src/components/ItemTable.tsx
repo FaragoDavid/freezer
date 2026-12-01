@@ -1,5 +1,5 @@
-import { ChevronDown, ChevronUp, CookingPot, Pencil, Trash2 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { ChevronDown, ChevronUp, CookingPot, Pencil, SquareArrowLeftEnter, Trash2 } from 'lucide-react';
+import { Fragment, useMemo, useState } from 'react';
 
 import { useNarrow } from '../hooks/use-narrow';
 import type { Category, Item } from '../types';
@@ -102,10 +102,15 @@ export default function ItemTable({ sortedItems, onEdit, onDelete }: ItemTablePr
                   <tr key={item.id} data-id={item.id} className="table-row">
                     {!isNarrow && <td className="table-cell-date">{formatItemDate(item.added)}</td>}
                     <td className="table-cell">
-                      <span className="item-name">
-                        {item.category === 'keszetel' && <CookingPot size={14} className="category-icon" aria-label="Készétel" />}
-                        {item.name}
-                      </span>
+                      <div className="table-cell-name-inner">
+                        <span className="item-name">
+                          {item.category === 'keszetel' && <CookingPot size={14} className="category-icon" aria-label="Készétel" />}
+                          {item.name}
+                        </span>
+                        {item.freezer === '1' && (
+                          <SquareArrowLeftEnter size={14} className="outside-freezer-icon" aria-label="Külső fagyasztó" />
+                        )}
+                      </div>
                     </td>
                     <td className="table-cell-num">{formatQuantity(item.quantity, item.unit)}</td>
                     <td className="table-cell-date">

@@ -2,13 +2,15 @@ import type { Item } from '../types';
 import { CACHE_KEY, type Store } from './store';
 
 function read(): Item[] {
+  let raw: string | null;
   if (import.meta.env.VITE_MOCK_ITEMS) {
-    const records = JSON.parse(import.meta.env.VITE_MOCK_ITEMS) as Item[];
-    localStorage.setItem(CACHE_KEY, JSON.stringify(records));
-    return records;
+    raw = import.meta.env.VITE_MOCK_ITEMS as string;
+    localStorage.setItem(CACHE_KEY, raw);
+  } else {
+    raw = localStorage.getItem(CACHE_KEY);
   }
-  const raw = localStorage.getItem(CACHE_KEY);
-  return raw ? (JSON.parse(raw) as Item[]) : [];
+  if (!raw) return [];
+  return (JSON.parse(raw) as Item[]).map((item) => ({ ...item, freezer: item.freezer ?? '1' }));
 }
 
 function write(items: Item[]): void {

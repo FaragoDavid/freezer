@@ -2,7 +2,7 @@ import { addMonths, format } from 'date-fns';
 import { useState } from 'react';
 
 import { useEscape } from '../hooks/use-escape';
-import type { Category, Item, Unit } from '../types';
+import type { Category, Freezer, Item, Unit } from '../types';
 
 interface ItemDialogProps {
   initial?: Item;
@@ -14,6 +14,7 @@ function emptyForm() {
   return {
     name: '',
     category: '' as Category | '',
+    freezer: '1' as Freezer,
     quantity: '1',
     unit: 'adag' as Unit,
     added: format(new Date(), 'yyyy-MM-dd'),
@@ -25,6 +26,7 @@ function itemToForm(item: Item) {
   return {
     name: item.name,
     category: item.category as Category | '',
+    freezer: item.freezer,
     quantity: String(item.quantity),
     unit: item.unit,
     added: item.added,
@@ -52,6 +54,7 @@ export default function ItemDialog({ initial, onSave, onCancel }: ItemDialogProp
       id: initial?.id ?? '',
       name,
       category: form.category,
+      freezer: form.freezer,
       quantity,
       unit: form.unit,
       added: form.added,
@@ -78,6 +81,13 @@ export default function ItemDialog({ initial, onSave, onCancel }: ItemDialogProp
               </option>
               <option value="alapanyag">Alapanyag</option>
               <option value="keszetel">Készétel</option>
+            </select>
+          </div>
+          <div className="form-field">
+            <label className="form-label">Fagyasztó</label>
+            <select value={form.freezer} onChange={(e) => set('freezer', e.target.value as Freezer)} className="form-input">
+              <option value="1">1. fagyasztó</option>
+              <option value="2">2. fagyasztó</option>
             </select>
           </div>
           <div className="form-field">

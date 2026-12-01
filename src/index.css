@@ -102,7 +102,7 @@
     background-color: var(--color-table-bg);
     border-radius: var(--radius-2xl);
     box-shadow: var(--shadow-sm);
-    overflow-x: clip;
+    overflow: clip;
   }
 
   .table-filter {
@@ -203,6 +203,20 @@
   .table-cell {
     padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 4);
     color: var(--color-text);
+  }
+
+  .table-cell-name-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 2);
+    min-width: 0;
+  }
+
+  .outside-freezer-icon {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    opacity: 0.5;
   }
 
   .item-name {
