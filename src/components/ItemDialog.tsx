@@ -1,4 +1,4 @@
-import { format } from 'date-fns';
+import { addMonths, format } from 'date-fns';
 import { useState } from 'react';
 
 import { useEscape } from '../hooks/use-escape';
@@ -11,8 +11,14 @@ interface ItemDialogProps {
 }
 
 function emptyForm() {
-  const today = format(new Date(), 'yyyy-MM-dd');
-  return { name: '', category: '' as Category | '', quantity: '1', unit: 'kg' as Unit, added: today, expires: today };
+  return {
+    name: '',
+    category: '' as Category | '',
+    quantity: '1',
+    unit: 'kg' as Unit,
+    added: format(new Date(), 'yyyy-MM-dd'),
+    expires: format(addMonths(new Date(), 6), 'yyyy-MM-dd'),
+  };
 }
 
 function itemToForm(item: Item) {
