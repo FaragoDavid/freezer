@@ -107,8 +107,8 @@ export default function ItemTable({ sortedItems, onEdit, onDelete }: ItemTablePr
                           {item.category === 'keszetel' && <CookingPot size={14} className="category-icon" aria-label="Készétel" />}
                           {item.name}
                         </span>
-                        {item.freezer === '1' && (
-                          <SquareArrowLeftEnter size={14} className="outside-freezer-icon" aria-label="Külső fagyasztó" />
+                        {item.freezer === 'kinti' && (
+                          <SquareArrowLeftEnter size={14} className="outside-freezer-icon" aria-label="Kinti fagyasztó" />
                         )}
                       </div>
                     </td>

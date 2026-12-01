@@ -14,7 +14,7 @@ function emptyForm() {
   return {
     name: '',
     category: '' as Category | '',
-    freezer: '1' as Freezer,
+    freezer: 'kinti' as Freezer,
     opened: false,
     quantity: '1',
     unit: 'adag' as Unit,
@@ -89,8 +89,8 @@ export default function ItemDialog({ initial, onSave, onCancel }: ItemDialogProp
           <div className="form-field">
             <label className="form-label">Fagyasztó</label>
             <select value={form.freezer} onChange={(e) => set('freezer', e.target.value as Freezer)} className="form-input">
-              <option value="1">1. fagyasztó</option>
-              <option value="2">2. fagyasztó</option>
+              <option value="kinti">Kinti</option>
+              <option value="benti">Benti</option>
             </select>
           </div>
           <div className="form-field">

@@ -2,7 +2,7 @@ export type Unit = 'adag' | 'kg' | 'db';
 
 export type Category = 'alapanyag' | 'keszetel';
 
-export type Freezer = '1' | '2';
+export type Freezer = 'kinti' | 'benti';
 
 export interface Item {
   id: string;

@@ -10,7 +10,7 @@ function read(): Item[] {
     raw = localStorage.getItem(CACHE_KEY);
   }
   if (!raw) return [];
-  return (JSON.parse(raw) as Item[]).map((item) => ({ ...item, freezer: item.freezer ?? '1', opened: item.opened ?? false }));
+  return JSON.parse(raw) as Item[];
 }
 
 function write(items: Item[]): void {
