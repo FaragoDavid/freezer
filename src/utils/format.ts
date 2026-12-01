@@ -9,7 +9,7 @@ export function formatQuantity(quantity: number, unit: Unit): string {
   if (unit === 'kg') {
     return `${new Intl.NumberFormat('hu-HU', { maximumFractionDigits: 2 }).format(quantity)} kg`;
   }
-  return `${quantity} db`;
+  return `${quantity} ${unit}`;
 }
 
 export function formatDate(iso: string): string {

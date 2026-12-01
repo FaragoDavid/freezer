@@ -15,7 +15,7 @@ function emptyForm() {
     name: '',
     category: '' as Category | '',
     quantity: '1',
-    unit: 'kg' as Unit,
+    unit: 'adag' as Unit,
     added: format(new Date(), 'yyyy-MM-dd'),
     expires: format(addMonths(new Date(), 6), 'yyyy-MM-dd'),
   };
@@ -93,6 +93,7 @@ export default function ItemDialog({ initial, onSave, onCancel }: ItemDialogProp
                 className="form-input flex-1"
               />
               <select value={form.unit} onChange={(e) => set('unit', e.target.value as Unit)} className="form-input w-auto">
+                <option value="adag">adag</option>
                 <option value="kg">kg</option>
                 <option value="db">db</option>
               </select>

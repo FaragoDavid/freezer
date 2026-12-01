@@ -1,4 +1,4 @@
-export type Unit = 'kg' | 'db';
+export type Unit = 'adag' | 'kg' | 'db';
 
 export type Category = 'alapanyag' | 'keszetel';
 
